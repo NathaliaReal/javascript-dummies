@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La botica del código</title>
+<meta name="description" content="Curso interactivo de JavaScript en español para quienes prueban software y nunca han programado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0d18);--ink:light-dark(#33121f,#fbeaf0);--soft:light-dark(#6d4757,#d3b0be);--line:light-dark(#e6cfd6,#4b2b3c);--pan:light-dark(#fdf0ea,#2b1523);--vino:#5a1636;--dur:#ffc9a3;--jade:light-dark(#0b7566,#5fd6c0);--jadef:light-dark(#dcf3ee,#12352f);--rojo:light-dark(#a8261b,#ff9f92);--rojof:light-dark(#fde8e4,#421b1a);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--tit:"Young Serif",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:820px;margin:auto;display:grid;gap:20px}.ancho{max-width:1160px}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,54px)}h2{font-size:clamp(30px,5vw,42px)}h3{font-size:23px}
+p{margin:0;max-width:66ch}a{color:var(--jade)}
+code{font-family:var(--mono);font-size:.88em;background:var(--pan);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:#2a0f1e;color:#fbeaf0;border-radius:12px;padding:16px;font:15px/1.65 var(--mono)}pre code{all:unset}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:9px 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}button:hover{border-color:var(--jade)}
+button.p{background:#0b7566;border-color:#0b7566;color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+#cab{background:var(--vino);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,56px));padding-bottom:0}
+#cab .txt{display:grid;gap:14px;margin-bottom:26px}#cab p{color:#ffe3d3;font-size:19px}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.est{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:clamp(6px,1.6vw,22px)}
+.fr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;padding-top:16px;border-bottom:14px solid #b5653a;box-shadow:0 7px 0 #7c3d20;margin-inline:calc(clamp(6px,1.6vw,22px)/-2);text-align:center;margin-bottom:20px}
+.fr:focus-visible{outline:3px solid #ffc9a3;outline-offset:-3px}.fr svg{width:min(88%,104px);display:block}.fr:hover svg{transform:translateY(-3px)}
+.fr .n{font:400 clamp(17px,2.4vw,24px) var(--tit)}
+.leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 34px;list-style:none;margin:0;padding:0}
+.leyenda button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:baseline}.leyenda button:hover b{color:var(--jade)}.leyenda button:focus-visible{outline:3px solid var(--jade)}
+.leyenda i{font:400 20px var(--tit);color:var(--soft)}.leyenda b{font-weight:600}.leyenda span span{display:block;color:var(--soft);font-size:15px}.leyenda em{font-style:normal;color:var(--jade);font-weight:600;font-size:15px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--vino);color:#fff;padding-block:9px}.top div{max-width:820px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between}.top button{background:none;border-color:#ffffff55;color:#fff;min-height:44px;padding:6px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--vino);z-index:6}
+.cuento{background:var(--dur);color:#3c1422;border-radius:18px;padding:22px 24px;font-size:19px}.cuento p{max-width:62ch}
+.par{display:grid;gap:0;margin:0}.par div{display:grid;grid-template-columns:minmax(110px,.8fr) 2fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.par dt{font:600 15px/1.5 var(--mono);overflow-wrap:anywhere}.par dd{margin:0}
+.ej{border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}.ej.bien{border-color:var(--jade)}
+textarea{width:100%;background:#2a0f1e;color:#fbeaf0;border:0;border-radius:12px;padding:16px;font:16px/1.65 var(--mono);resize:vertical;tab-size:2;white-space:pre;overflow:auto}
+.sal{font:15px/1.6 var(--mono);background:var(--pan);border-radius:12px;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:50px}
+.dice{border-radius:12px;padding:12px 16px;font-weight:500}.dice.ok{background:var(--jadef);color:var(--jade)}.dice.no{background:var(--rojof);color:var(--rojo)}
+.op{display:grid;gap:9px}.op button{text-align:start;font-weight:500}.op .si{background:var(--jadef);border-color:var(--jade);color:var(--jade)}.op .no{background:var(--rojof);border-color:var(--rojo);color:var(--rojo)}
+.tra{border-left:0;background:var(--pan);border-radius:18px;padding:20px 24px;display:grid;gap:8px}
+.sim{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}.sim pre{padding:14px 0}.sim .l{display:block;padding:3px 16px;white-space:pre;cursor:pointer;min-width:max-content}.sim .l.on{background:#0b7566}.sim .l.mal{background:#a8261b}
+.pan{background:#fff;color:#222;border:10px solid #33121f;border-radius:26px;padding:20px 16px;display:grid;gap:12px;align-content:start;min-height:290px;font-size:15px}.pan b{font-size:18px}.pan .c{border:2px solid #aaa;border-radius:8px;padding:9px;min-height:43px}.pan .b{background:#ddd;border-radius:8px;padding:10px;text-align:center;font-weight:600}.pan .foc{border-color:#0b7566;box-shadow:0 0 0 3px #0b756644}.pan .b.foc{background:#0b7566;color:#fff}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.pie{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){.sim{grid-template-columns:1fr}.est{grid-template-columns:repeat(4,minmax(0,1fr))}.par div{grid-template-columns:1fr;gap:2px}.cuento,.tra{padding:18px}.ej{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.fr svg{transition:transform .2s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const L = [
+{t:'Tu primera orden',d:'Hacer que el computador hable',c:'#e86a92',
+ h:'Assembler era pedirle a alguien que te trajera un vaso de agua explicándole qué músculo mover. JavaScript es decirle: «tráeme un vaso de agua». Hoy abres la botica, y lo primero es poner un letrero en la puerta.',
+ x:'<p>Programar es escribir instrucciones en orden. El computador las lee de arriba hacia abajo, una por una. Esta le pide que muestre un mensaje:</p>',
+ k:`console.log('La botica está abierta');`,
+ p:[['console.log','«Muestra esto». Lo usarás siempre que quieras ver qué está pasando.'],['( )','Adentro va lo que quieres mostrar.'],["' '",'Las comillas dicen que es un texto. Sin ellas, el computador busca algo con ese nombre.'],[';','El punto final de la instrucción.']],
+ e:[{q:'Ejecuta el código. Después cambia el mensaje por el que tú quieras y ejecútalo otra vez.',s:`console.log('La botica está abierta');`,v:o=>o.length>=1&&o[0]!=='La botica está abierta',n:'Ahora cambia lo que está entre las comillas.',r:`console.log('Hola, soy Nathalia y esto no es Assembler');`},
+ {q:'Al letrero se le cayó una comilla. Encuéntrala.',s:`console.log('Hoy hay velas de vainilla);`,v:o=>o[0]==='Hoy hay velas de vainilla',n:'Todo texto abre y cierra con comilla.',r:`console.log('Hoy hay velas de vainilla');`}],
+ m:['¿Qué hace el computador con un programa?',['Lee las instrucciones en orden, de arriba hacia abajo','Adivina lo que quisiste decir','Las ejecuta todas en desorden'],0,'Va en orden y al pie de la letra. No adivina: por eso una comilla importa.'],
+ w:'Un caso de prueba también es una lista de pasos en orden. Ya sabes pensar así; solo cambia el idioma.'},
+{t:'Frascos con etiqueta',d:'Guardar datos con const y let',c:'#f0a63c',
+ h:'En la botica nada se guarda sin etiqueta. Un frasco sin nombre puede ser azúcar o veneno, y no lo quieres averiguar probándolo.',
+ x:'<p>Una <b>variable</b> es un frasco con etiqueta: le pones un nombre y guardas algo adentro. Luego usas el nombre en vez de repetir el dato.</p>',
+ k:`const producto = 'Vela de lavanda';\nconst precio = 25000;\nlet disponibles = 10;\n\ndisponibles = disponibles - 1;\nconsole.log(disponibles);`,
+ p:[['const','Frasco sellado: lo que guardas no se cambia. Es el que más vas a usar.'],['let','Frasco que puedes volver a llenar.'],['=','«Guarda esto aquí». No significa «es igual a».'],['25000','Los números van sin comillas y sin puntos de miles.']],
+ e:[{q:'Vendiste 3 velas. Completa la línea para que <code>disponibles</code> baje de 10 a 7.',s:`let disponibles = 10;\n\n// escribe aquí\n\nconsole.log(disponibles);`,v:(o,c)=>o[0]==='7'&&/let disponibles = 10/.test(c)&&/disponibles\s*(=\s*disponibles\s*-|-=)\s*3/.test(c),n:'Al frasco le guardas lo que tenía, menos 3.',r:`let disponibles = 10;\n\ndisponibles = disponibles - 3;\n\nconsole.log(disponibles);`},
+ {q:'Calcula cuánto pagan por 4 velas. Guárdalo en <code>total</code> y muéstralo.',s:`const precio = 25000;\nconst cantidad = 4;\n\n`,v:(o,c)=>o.at(-1)==='100000'&&/total/.test(c)&&/\*/.test(c),n:'Multiplicar se escribe con asterisco: precio * cantidad',r:`const precio = 25000;\nconst cantidad = 4;\n\nconst total = precio * cantidad;\nconsole.log(total);`}],
+ m:["¿Cuál es la diferencia entre <code>'500'</code> y <code>500</code>?",['Ninguna','El primero es texto y el segundo es número','El primero está mal escrito'],1,"Con comillas es texto. Este detalle causa defectos reales: '500' + 1 da '5001'."],
+ w:'<code>const referencia = \'1001\';</code> es la primera línea de muchas pruebas: el dato de prueba con su etiqueta. Lo que empieza con <code>//</code> es una nota para humanos; el computador la ignora.'},
+{t:'Etiquetas que se escriben solas',d:'Combinar textos con datos',c:'#5bb7a5',
+ h:'Escribir a mano «Vela de vainilla, $25000» cincuenta veces es castigo. Mejor una plantilla con huecos, y que el computador los llene.',
+ x:'<p>Con comillas invertidas <code>` `</code> armas un texto con huecos. En cada hueco <code>${ }</code> cae el valor de un frasco.</p>',
+ k:"const cliente = 'Rosa';\nconst deuda = 50000;\n\nconsole.log(`${cliente} debe $${deuda}`);",
+ p:[['` `','Comilla invertida. Su tecla cambia según el teclado; si no la encuentras, cópiala de aquí.'],['${cliente}','El hueco: aquí aparece Rosa.'],['$${deuda}','El primer $ es el signo pesos; el segundo abre el hueco.']],
+ e:[{q:'Haz que muestre <code>Vela de canela: 30000 pesos</code>, usando los dos frascos.',s:"const nombre = 'Vela de canela';\nconst precio = 30000;\n\nconsole.log(`${nombre}`);",v:(o,c)=>o[0]==='Vela de canela: 30000 pesos'&&/\$\{precio\}/.test(c),n:'Después del primer hueco escribe «: », otro hueco y « pesos».',r:"const nombre = 'Vela de canela';\nconst precio = 30000;\n\nconsole.log(`${nombre}: ${precio} pesos`);"},
+ {q:'Arma la dirección de una consulta. Debe mostrar <code>/api/recaudos/1001</code>.',s:"const referencia = '1001';\n\n",v:(o,c)=>o.at(-1)==='/api/recaudos/1001'&&/\$\{referencia\}/.test(c),n:'console.log(`/api/recaudos/${ … }`)',r:"const referencia = '1001';\n\nconsole.log(`/api/recaudos/${referencia}`);"}],
+ m:["¿Qué muestra <code>console.log('${precio}')</code>, con comillas normales?",['El precio','El texto ${precio}, tal cual','Un error'],1,'Los huecos solo funcionan con comillas invertidas.'],
+ w:'Esa última línea que escribiste es real: así se arma la dirección en una prueba de API.'},
+{t:'Preguntas de sí o no',d:'Comparar valores',c:'#7d8fe0',
+ h:'Una buena boticaria no supone: pregunta. ¿Es amargo? ¿Tiene menos de tres días? Las respuestas son sí o no, y con eso resuelve misterios.',
+ x:'<p>El computador también responde sí o no, pero lo dice en inglés: <code>true</code> (verdadero) o <code>false</code> (falso).</p>',
+ k:`const monto = 500000;\n\nconsole.log(monto === 500000);\nconsole.log(monto > 500000);\nconsole.log(monto >= 10000 && monto <= 500000);`,
+ p:[['===','¿Son iguales? Tres signos. Uno solo guarda; tres preguntan.'],['!==','¿Son diferentes?'],['> <','Mayor y menor.'],['>= <=','Mayor o igual, menor o igual.'],['&&','«Y»: se tienen que cumplir las dos.'],['||','«O»: basta con que se cumpla una.']],
+ e:[{q:'La vela se vende si hay al menos 1 y ya se secó. Completa la pregunta. Debe dar <code>true</code>.',s:`const disponibles = 4;\nconst seca = true;\n\nconst seVende = disponibles >= 1;\nconsole.log(seVende);`,v:(o,c)=>o[0]==='true'&&/&&/.test(c)&&/&&.*seca|seca.*&&/.test(c),n:'Une las dos preguntas con &&.',r:`const disponibles = 4;\nconst seca = true;\n\nconst seVende = disponibles >= 1 && seca;\nconsole.log(seVende);`},
+ {q:'La regla dice: «se acepta hasta 500.000, <b>inclusive</b>». Esta comparación rechaza justo el límite. Corrígela.',s:`const monto = 500000;\nconst aceptado = monto < 500000;\n\nconsole.log(aceptado);`,v:(o,c)=>o[0]==='true'&&/monto\s*<=\s*500000/.test(c)&&/const monto = 500000/.test(c),n:'«Inclusive» quiere decir que el límite también cuenta.',r:`const monto = 500000;\nconst aceptado = monto <= 500000;\n\nconsole.log(aceptado);`}],
+ m:['Acabas de encontrar un defecto en un límite. ¿Qué técnica ISTQB lo detecta?',['Transición de estados','Análisis de valores límite','Prueba exploratoria'],1,'Es el error que busca valores límite: usar < donde iba <=. Ya sabes cómo se ve por dentro.'],
+ w:'Cada verificación de una prueba es una pregunta de sí o no. Si la respuesta es no, la prueba falla.'},
+{t:'Si pasa esto, haz aquello',d:'Decidir con if y else',c:'#c85250',
+ h:'Si el cliente tose, jarabe. Si le duele la cabeza, infusión. Si pide veneno... conversamos. La botica entera funciona con decisiones.',
+ x:'<p><code>if</code> es «si». Lo que está entre llaves solo se ejecuta cuando la pregunta da verdadero. <code>else</code> es «si no».</p>',
+ k:`const monto = 600000;\n\nif (monto > 500000) {\n  console.log('Rechazado');\n} else {\n  console.log('Aceptado');\n}`,
+ p:[['if ( )','La pregunta va entre paréntesis.'],['{ }','Las instrucciones de ese camino.'],['else','El otro camino. Es opcional.'],['else if ( )','Otra pregunta, si la primera dio falso.']],
+ e:[{q:'La regla: mínimo 10.000 y máximo 500.000, ambos incluidos. Falta el caso «muy bajo». Con 5000 debe mostrar <code>Muy bajo</code>.',s:`const monto = 5000;\n\nif (monto > 500000) {\n  console.log('Muy alto');\n} else {\n  console.log('Aceptado');\n}`,v:(o,c)=>o.join()==='Muy bajo'&&/monto\s*<\s*10000|10000\s*>\s*monto/.test(c)&&/Aceptado/.test(c),n:'Entre las dos partes agrega: else if (monto < 10000) { … }',r:`const monto = 5000;\n\nif (monto > 500000) {\n  console.log('Muy alto');\n} else if (monto < 10000) {\n  console.log('Muy bajo');\n} else {\n  console.log('Aceptado');\n}`}],
+ m:['Con esa regla, ¿cuáles montos probarías con valores límite de dos valores?',['5.000 y 600.000','9.999, 10.000, 500.000 y 500.001','Solo 250.000'],1,'Cada límite y su vecino del otro lado. Así se ejercita cada camino del if justo donde es más fácil equivocarse.'],
+ w:'Cuando diseñas una tabla de decisión estás dibujando los <code>if</code> que alguien va a programar.'},
+{t:'La repisa completa',d:'Listas y repeticiones',c:'#a874c9',
+ h:'Una vela es una vela. Pero una repisa tiene vainilla, canela, lavanda... y revisarlas una por una es trabajo para el computador, no para ti.',
+ x:'<p>Una <b>lista</b> (<i>array</i>) guarda varios datos en orden. Con <code>for</code> repites algo por cada uno.</p>',
+ k:`const aromas = ['vainilla', 'canela', 'lavanda'];\n\nconsole.log(aromas.length);\nconsole.log(aromas[0]);\n\nfor (const aroma of aromas) {\n  console.log(\`Revisando \${aroma}\`);\n}`,
+ p:[['[ , ]','La lista, con sus datos separados por comas.'],['.length','Cuántos hay.'],['[0]','El primero. Sí, se cuenta desde cero. Nadie es perfecto.'],['for (const x of lista)','«Por cada x de la lista, haz esto».'],['.includes( )','¿Está en la lista? Responde true o false.']],
+ e:[{q:'Muestra el <b>último</b> aroma de la lista: <code>chocolate</code>.',s:`const aromas = ['vainilla', 'canela', 'chocolate'];\n\nconsole.log(aromas[0]);`,v:(o,c)=>o[0]==='chocolate'&&/aromas\[/.test(c),n:'El primero es 0, el segundo es 1…',r:`const aromas = ['vainilla', 'canela', 'chocolate'];\n\nconsole.log(aromas[2]);`},
+ {q:'Suma las ventas del día usando la repetición. Debe mostrar <code>90000</code>.',s:`const ventas = [25000, 30000, 35000];\nlet total = 0;\n\nfor (const venta of ventas) {\n  // suma cada venta al total\n}\n\nconsole.log(total);`,v:(o,c)=>o.at(-1)==='90000'&&/total\s*(=\s*total\s*\+|\+=|=\s*venta\s*\+)/.test(c),n:'total = total + venta',r:`const ventas = [25000, 30000, 35000];\nlet total = 0;\n\nfor (const venta of ventas) {\n  total = total + venta;\n}\n\nconsole.log(total);`}],
+ m:["Si <code>aromas</code> tiene 3 datos, ¿qué da <code>aromas[3]</code>?",['El tercero','undefined, porque no hay nada ahí','El primero'],1,'Las posiciones son 0, 1 y 2. undefined quiere decir «aquí no hay nada».'],
+ w:'Una lista de referencias y un <code>for</code> hacen que una sola prueba revise diez casos.'},
+{t:'La ficha del paciente',d:'Objetos y JSON',c:'#3e9bc4',
+ h:'De cada paciente anotas nombre, síntoma y remedio. No en tres papeles sueltos: en una ficha.',
+ x:'<p>Un <b>objeto</b> es una ficha: varios datos de una misma cosa, cada uno con su nombre. Las respuestas de los servicios llegan así, y a ese formato se le llama <b>JSON</b>. Lo has visto mil veces en Postman.</p>',
+ k:`const recaudo = {\n  referencia: '1001',\n  valor: 85000,\n  estado: 'PENDIENTE',\n  convenio: { nombre: 'Energía Demo' },\n};\n\nconsole.log(recaudo.estado);\nconsole.log(recaudo.convenio.nombre);`,
+ p:[['{ }','La ficha completa.'],['valor: 85000','Nombre del dato, dos puntos y su contenido.'],['recaudo.estado','El punto abre la ficha y saca ese dato.'],['recaudo.convenio.nombre','Una ficha dentro de otra: un punto por nivel.']],
+ e:[{q:'Un servicio respondió esto. Muestra solo el saldo: <code>120000</code>.',s:`const respuesta = {\n  codigo: 'OK',\n  datos: {\n    cliente: 'Rosa',\n    saldo: 120000,\n  },\n};\n\nconsole.log(respuesta);`,v:(o,c)=>o[0]==='120000'&&/respuesta\.datos\.saldo/.test(c),n:'Primero entras a datos, después a saldo.',r:`const respuesta = {\n  codigo: 'OK',\n  datos: {\n    cliente: 'Rosa',\n    saldo: 120000,\n  },\n};\n\nconsole.log(respuesta.datos.saldo);`},
+ {q:'Aquí hay una lista de fichas. Muestra el estado de la <b>segunda</b>: <code>PAGADO</code>.',s:`const recaudos = [\n  { referencia: '1001', estado: 'PENDIENTE' },\n  { referencia: '1002', estado: 'PAGADO' },\n];\n\n`,v:(o,c)=>o.at(-1)==='PAGADO'&&/recaudos\[1\]\.estado/.test(c),n:'Primero escoges la ficha con [ ], después el dato con un punto.',r:`const recaudos = [\n  { referencia: '1001', estado: 'PENDIENTE' },\n  { referencia: '1002', estado: 'PAGADO' },\n];\n\nconsole.log(recaudos[1].estado);`}],
+ m:['Sale el error «Cannot read properties of undefined». ¿Qué pasó?',['Se dañó el computador','Quisiste abrir una ficha que no existe','Faltó una comilla'],1,'Es de los errores más comunes. Casi siempre un nombre está mal escrito o la respuesta llegó sin ese dato.'],
+ w:'Cuando tu herramienta verifica <code>estado</code> o <code>datos.saldo</code>, está usando estos mismos puntos.'},
+{t:'Recetas',d:'Funciones',c:'#d98324',
+ h:'La primera vela la haces mirando el video. La número cien ya es una receta: le dices el aroma y la cantidad, y sale la vela.',
+ x:'<p>Una <b>función</b> es una receta con nombre. La escribes una vez y la usas cuando quieras, con ingredientes diferentes.</p>',
+ k:`function calcularTotal(precio, cantidad) {\n  return precio * cantidad;\n}\n\nconsole.log(calcularTotal(25000, 2));\nconsole.log(calcularTotal(30000, 5));`,
+ p:[['function calcularTotal','El nombre de la receta. Empieza por un verbo.'],['(precio, cantidad)','Los ingredientes que recibe.'],['return','Lo que entrega. Sin return no devuelve nada.'],['calcularTotal(25000, 2)','Usar la receta.'],['( ) => { }','La versión corta de una función. La verás en todas las pruebas.']],
+ e:[{q:'Completa la receta: responde <code>true</code> si el monto está entre 10.000 y 500.000, incluidos.',s:`function montoValido(monto) {\n  // devuelve true o false\n}\n\nconsole.log(montoValido(9999));\nconsole.log(montoValido(10000));\nconsole.log(montoValido(500000));\nconsole.log(montoValido(500001));`,v:(o,c)=>o.join()==='false,true,true,false'&&/return/.test(c),n:'return y la misma pregunta con && de la lección 4.',r:`function montoValido(monto) {\n  return monto >= 10000 && monto <= 500000;\n}\n\nconsole.log(montoValido(9999));\nconsole.log(montoValido(10000));\nconsole.log(montoValido(500000));\nconsole.log(montoValido(500001));`}],
+ m:['Una función hace la cuenta bien, pero al usarla te da <code>undefined</code>. ¿Qué revisas primero?',['Si le falta el return','Si el computador está lento','Si el nombre es bonito'],0,'Hizo la cuenta y no la entregó. Como cocinar y no servir.'],
+ w:'<code>page.goto()</code>, <code>expect()</code> y <code>test()</code> son recetas que ya escribió Playwright. Tú solo pones los ingredientes.'},
+{t:'Esperar a que hierva',d:'async y await',c:'#e0657a',
+ h:'Pones el agua y sirves la infusión de inmediato: te quedó agua fría con hojas. Algunas cosas tardan, y toca esperar.',
+ x:'<p>Llamar a un servicio o abrir una página tarda. <code>await</code> dice «espera a que esto termine antes de seguir». Sin él, el computador sigue derecho con las manos vacías.</p>',
+ k:`async function atender() {\n  console.log('Pongo el agua');\n  const agua = await hervirAgua();\n  console.log(agua);\n}\n\nawait atender();`,
+ p:[['await','Espera el resultado.'],['async','Avisa que adentro de esta función hay esperas.'],['hervirAgua()','Una receta de la botica que tarda un momento. Aquí ya está lista para que la uses.']],
+ e:[{q:'Ejecútalo así y mira qué sale. Después arréglalo para que muestre <code>PENDIENTE</code>.',s:`const recaudo = consultarRecaudo('1001');\n\nconsole.log(recaudo.estado);`,v:(o,c)=>o[0]==='PENDIENTE'&&/await consultarRecaudo/.test(c),n:'Falta una palabra antes de consultarRecaudo.',r:`const recaudo = await consultarRecaudo('1001');\n\nconsole.log(recaudo.estado);`}],
+ m:['Una prueba falla unas veces sí y otras no. ¿Qué sospechas primero?',['Que falta un await o una espera correcta','Que Mercurio está retrógrado','Que JavaScript es aleatorio'],0,'A veces el servicio alcanza a responder y a veces no. A estas pruebas inestables se les llama flaky.'],
+ w:'En Playwright casi todas las líneas llevan <code>await</code>. Si ves una sin él, sospecha.'},
+{t:'La prueba del veneno',d:'Tu primera prueba automática',c:'#2f9e7e',
+ h:'Llegó el momento. La catadora prueba antes que nadie y dice: «seguro» o «no se lo coman». Eso es exactamente una prueba automática.',
+ x:'<p>Una prueba tiene un nombre, una acción y una <b>verificación</b>: lo que esperas contra lo que llegó.</p>',
+ k:`function montoValido(monto) {\n  return monto >= 10000 && monto <= 500000;\n}\n\ntest('acepta el máximo permitido', () => {\n  expect(montoValido(500000)).toBe(true);\n});\n\ntest('rechaza por encima del máximo', () => {\n  expect(montoValido(500001)).toBe(false);\n});`,
+ p:[["test('nombre', …)",'La prueba y su nombre. Que se entienda sin abrir el código.'],['expect(algo)','«Espero que esto…»'],['.toBe(valor)','«…sea exactamente este valor».'],['.toContain(texto)','«…contenga este texto».']],
+ e:[{q:'Este código tiene un defecto escondido, pero la prueba no lo ve. Agrega una prueba para el límite <b>10000</b> que lo descubra. Aquí, lograr que una prueba <b>falle</b> es ganar.',s:`function montoValido(monto) {\n  return monto > 10000 && monto <= 500000;\n}\n\ntest('acepta un monto normal', () => {\n  expect(montoValido(50000)).toBe(true);\n});\n\n`,v:(o,c)=>o.some(x=>/^✗/.test(x))&&/montoValido\(10000\)\)\.toBe\(true\)/.test(c)&&/monto > 10000/.test(c),n:'Copia la prueba, cambia el nombre y usa 10000. La regla dice que sí se acepta.',r:`function montoValido(monto) {\n  return monto > 10000 && monto <= 500000;\n}\n\ntest('acepta un monto normal', () => {\n  expect(montoValido(50000)).toBe(true);\n});\n\ntest('acepta el mínimo permitido', () => {\n  expect(montoValido(10000)).toBe(true);\n});`},
+ {q:'Encontraste el defecto. Ahora corrige la función para que las dos pruebas pasen.',s:`function montoValido(monto) {\n  return monto > 10000 && monto <= 500000;\n}\n\ntest('acepta el mínimo permitido', () => {\n  expect(montoValido(10000)).toBe(true);\n});\n\ntest('rechaza por debajo del mínimo', () => {\n  expect(montoValido(9999)).toBe(false);\n});`,v:(o,c)=>o.filter(x=>/^✓/.test(x)).length===2&&!o.some(x=>/^✗/.test(x))&&/monto >= 10000/.test(c),n:'Le falta el «o igual».',r:`function montoValido(monto) {\n  return monto >= 10000 && monto <= 500000;\n}\n\ntest('acepta el mínimo permitido', () => {\n  expect(montoValido(10000)).toBe(true);\n});\n\ntest('rechaza por debajo del mínimo', () => {\n  expect(montoValido(9999)).toBe(false);\n});`}],
+ m:['Una prueba sin ningún <code>expect</code>, ¿qué demuestra?',['Que todo funciona','Casi nada: solo que no explotó','Que el servicio es rápido'],1,'Pasa en verde sin revisar nada. Es el veneno más traicionero, y lo primero que debes buscar en una prueba hecha con IA.'],
+ w:'<code>test</code> y <code>expect</code> se escriben igual en Playwright. Acabas de aprender la parte que más importa.'},
+{t:'El palacio por dentro',d:'Leer una prueba de Playwright',c:'#8a6fd1',sim:1,
+ h:'Playwright es alguien que entra al portal por ti: abre la página, escribe, hace clic y te cuenta qué vio. Míralo trabajar.',
+ x:'<p>Ejecuta la prueba o toca cada línea. Después daña la aplicación y mira en qué línea se detiene.</p>',
+ p:[['page','La pestaña del navegador.'],['page.goto( )','Ir a una dirección.'],['getByLabel( )','Encontrar un campo por su nombre visible.'],['getByRole( )','Encontrar por lo que es: un botón, un enlace, un aviso.'],['.fill( ) y .click( )','Escribir y hacer clic.']],
+ e:[],
+ m:['¿Por qué es mejor <code>getByRole(\'button\', { name: \'Consultar\' })</code> que <code>\'#btn-37\'</code>?',['Porque es más largo','Porque lo busca como lo ve el usuario y aguanta cambios internos','Porque corre más rápido'],1,'El número interno puede cambiar mañana. El botón seguirá diciendo Consultar.'],
+ w:'No tienes que escribir estas líneas: la herramienta las graba mientras haces clic. Sí necesitas leerlas, y ya puedes.'},
+{t:'Pacientes con fiebre',d:'Leer errores sin asustarse',c:'#cf4d3f',
+ h:'Un error rojo no es un regaño. Es un síntoma, y tú diagnosticas. Trae la enfermedad, y muchas veces hasta la línea.',
+ x:'<p>Lee primero el tipo de error, después el nombre que menciona. Estos son los que más vas a ver:</p>',
+ p:[['is not defined','Usaste un nombre que no existe: mal escrito o sin comillas.'],['Unexpected token','Sobra o falta un símbolo: coma, paréntesis o llave.'],['is not a function','Quisiste usar como receta algo que no lo es, o el nombre está mal.'],['Assignment to constant','Quisiste cambiar un frasco sellado.'],['Expected / Received','Lo que esperabas y lo que llegó. No es error de código: la prueba encontró una diferencia.']],
+ e:[{q:'Paciente 1. Debe mostrar <code>Remedio listo</code>.',s:`const mensaje = 'Remedio listo';\nconsole.log(mensage);`,v:o=>o[0]==='Remedio listo',n:'Compara letra por letra los dos nombres.',r:`const mensaje = 'Remedio listo';\nconsole.log(mensaje);`},
+ {q:'Paciente 2. Debe mostrar <code>8</code>.',s:`const frascos = 5;\nfrascos = frascos + 3;\nconsole.log(frascos);`,v:o=>o[0]==='8',n:'Ese frasco está sellado. ¿Cuál tipo sí se puede volver a llenar?',r:`let frascos = 5;\nfrascos = frascos + 3;\nconsole.log(frascos);`},
+ {q:'Paciente 3. Debe mostrar <code>Aceptado</code>.',s:`const monto = 20000;\n\nif (monto >= 10000 {\n  console.log('Aceptado');\n}`,v:o=>o[0]==='Aceptado',n:'Cuenta los paréntesis que abren y los que cierran.',r:`const monto = 20000;\n\nif (monto >= 10000) {\n  console.log('Aceptado');\n}`}],
+ m:['La prueba dice «Expected: 85000, Received: 0». ¿Qué haces?',['Cambio el 85000 por 0 para que pase','Reviso el caso y el servicio: puede ser un defecto','Borro la prueba'],1,'Cambiar lo esperado para que quede en verde es esconder el veneno. Lo esperado sale de la historia, no de la respuesta.'],
+ w:'Con la IA pasa mucho: ante una prueba roja, a veces propone cambiar lo esperado. Ahí entras tú.'},
+{t:'El gran caso',d:'Una prueba de API completa, lista para un proyecto real',c:'#b8860b',
+ h:'Último misterio. Aquí se junta todo: frascos, fichas, esperas y catadora. Esta ya no es de juguete; así se ve una prueba de verdad.',
+ x:'<p>Esta es una prueba de API como las de un proyecto real. En el título van tres etiquetas: la iniciativa, la historia y el caso.</p>',
+ k:`test('Consultar recaudo @botica @DEMO-1 @TC-DEMO-1-01', async ({ request }) => {\n  const respuesta = await request.get('/api/recaudos/1001');\n\n  expect(respuesta.status()).toBe(200);\n  const cuerpo = await respuesta.json();\n  expect(cuerpo.valor).toBe(85000);\n  expect(cuerpo.estado).toBe('PENDIENTE');\n});`,
+ p:[['request.get( )','Hace la consulta, como Postman.'],['respuesta.status()','El código: 200, 404, 500…'],['await respuesta.json()','Abre la ficha de la respuesta.'],['@botica @DEMO-1 @TC-…','Las etiquetas con las que se encuentra y se ejecuta la prueba.'],['rama','Tu copia de trabajo. La versión principal, main, no se toca.'],['commit','Guardar un avance con un mensaje.'],['merge request','Pedir que revisen tu trabajo antes de unirlo.']],
+ e:[{q:'Escribe la prueba de una referencia que no existe, la <code>9999</code>. La regla: responde código <b>404</b> y el campo <code>mensaje</code> dice <code>Referencia no encontrada</code>.',s:`test('Referencia inexistente @botica @DEMO-1 @TC-DEMO-1-02', async ({ request }) => {\n  const respuesta = await request.get('/api/recaudos/1001');\n\n  // verifica el código\n\n  // abre la respuesta y verifica el mensaje\n\n});`,v:(o,c)=>o.length===1&&/^✓/.test(o[0])&&/9999/.test(c)&&/toBe\(404\)/.test(c)&&/\.mensaje\)\.(toBe|toContain)\(/.test(c),n:'Guíate por el ejemplo: cambia la referencia, el código esperado y el campo.',r:`test('Referencia inexistente @botica @DEMO-1 @TC-DEMO-1-02', async ({ request }) => {\n  const respuesta = await request.get('/api/recaudos/9999');\n\n  expect(respuesta.status()).toBe(404);\n\n  const cuerpo = await respuesta.json();\n  expect(cuerpo.mensaje).toBe('Referencia no encontrada');\n});`}],
+ m:['Vas a revisar una prueba hecha por la IA. ¿Qué miras primero?',['Que tenga muchas líneas','Que verifique lo que dice la historia y falle si algo está mal','Que esté en verde'],1,'Verde no siempre es sano. Una buena prueba sabe fallar.'],
+ w:'Escribiste una prueba automática en JavaScript. Tú, que le tenías fastidio a programar. Lo siguiente es abrir una prueba de tu equipo, o una hecha con IA, y leerla: vas a reconocer cada línea.'}
+];
+const app = document.getElementById('app'), $ = s => app.querySelector(s);
+const E = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let M = {}; try { M = JSON.parse(localStorage.getItem('botica') || '{}'); } catch {}
+M = {ok:{}, cod:{}, ...M};
+const guardar = () => { try { localStorage.setItem('botica', JSON.stringify(M)); } catch {} };
+const partes = i => L[i].e.map((_, j) => `${i}.${j}`).concat(`${i}.m`);
+const nivel = i => partes(i).filter(k => M.ok[k]).length / partes(i).length;
+
+const frasco = (i) => { const n = nivel(i), y = 100 - 60 * n, c = L[i].c; return `<svg viewBox="0 0 100 124" aria-hidden="true"><defs><clipPath id="f${i}"><path d="M26 34h48c10 6 15 14 15 26v48q0 12-12 12H23q-12 0-12-12V60c0-12 5-20 15-26z"/></clipPath></defs><path d="M26 34h48c10 6 15 14 15 26v48q0 12-12 12H23q-12 0-12-12V60c0-12 5-20 15-26z" fill="#ffffff2b"/><g clip-path="url(#f${i})"><rect y="${y}" width="100" height="124" fill="${c}"/><rect x="66" y="${y}" width="40" height="124" fill="#0002"/></g><path d="M22 58q3-12 10-17" stroke="#fff9" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="12" width="52" height="22" rx="6" fill="${c}"/><path d="M58 12h12q6 0 6 6v10q0 6-6 6H58z" fill="#0004"/><rect x="24" y="66" width="52" height="34" rx="4" fill="#fff6ec"/><text x="50" y="91" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="23" fill="#33121f">${i + 1}</text></svg>`; };
+
+function portada() {
+  const sig = L.findIndex((_, i) => nivel(i) < 1), n = L.filter((_, i) => nivel(i) === 1).length;
+  app.innerHTML = `<header id="cab" class="band"><div class="ancho" style="margin:auto"><div class="txt"><h1>La botica del código</h1><p>JavaScript para ti, que nunca quisiste programar. Trece misterios cortos, y cada uno llena un frasco.</p><div class="fila"><button class="p" data-ir="${sig < 0 ? 12 : sig}">${n === 13 ? 'Volver al gran caso' : n || nivel(0) ? `Seguir con la lección ${sig + 1}` : 'Abrir la botica'}</button><span>${n} de 13 frascos llenos</span></div></div><div class="est">${L.map((l, i) => `<button class="fr" data-ir="${i}" aria-label="Lección ${i + 1}: ${l.t}">${frasco(i)}</button>`).join('')}</div></div></header>
+  <main class="band"><div class="in ancho"><h2>Las lecciones</h2><ol class="leyenda">${L.map((l, i) => `<li><button data-ir="${i}"><i>${i + 1}</i><span><b>${l.t}</b><span>${l.d}</span></span><em>${nivel(i) === 1 ? 'Lleno' : nivel(i) ? 'A medias' : ''}</em></button></li>`).join('')}</ol>
+  <div class="tra"><h3>Las reglas de la botica</h3><p>Un frasco a la vez está bien. No tienes que memorizar nada: puedes volver a mirar, como todo el mundo.</p><p>Aquí no se daña nada. Escribe, equivócate y ejecuta otra vez. Si te trabas, cada ejercicio tiene una pista y la respuesta.</p><p>Los precios, las personas y los servicios de los ejemplos son inventados. Tu avance queda guardado en este navegador.</p></div></div></main>`;
+}
+
+const SIM = [
+ ["test('Consultar un recaudo', async ({ page }) => {",'Empieza la prueba. Recibe una pestaña del navegador.',{}],
+ ["  await page.goto('/recaudos');",'Abre la página de recaudos.',{a:1}],
+ ["  await page.getByLabel('Referencia').fill('1001');",'Busca el campo Referencia y escribe 1001.',{a:1,r:'1001',f:'c'}],
+ ["  await page.getByRole('button', { name: 'Consultar' }).click();",'Busca el botón Consultar y hace clic.',{a:1,r:'1001',f:'b'}],
+ ["  await expect(page.getByRole('status'))\n    .toContainText('PENDIENTE');",'Verifica que el aviso diga PENDIENTE.',{a:1,r:'1001',s:1}],
+ ['});','Fin. Si todo se cumplió, la prueba pasa.',{a:1,r:'1001',s:1}]];
+let paso = -1, danada = false, reloj;
+function sim() {
+  const s = SIM[paso]?.[2] || {}, mal = danada && paso >= 4;
+  $('#sim').innerHTML = `<div class="sim"><pre>${SIM.map((l, i) => `<span class="l ${i === paso ? mal ? 'mal' : 'on' : ''}" data-l="${i}">${E(l[0])}</span>`).join('')}</pre><div class="pan">${s.a ? `<b>Recaudos</b><div>Referencia<div class="c ${s.f === 'c' ? 'foc' : ''}">${s.r || ''}</div></div><div class="b ${s.f === 'b' ? 'foc' : ''}">Consultar</div>${s.s ? `<div role="status">Energía Demo · ${danada ? 'ERROR' : 'PENDIENTE'}</div>` : ''}` : '<span>Pestaña en blanco</span>'}</div></div>
+  <p class="dice ${paso < 0 ? '' : mal ? 'no' : 'ok'}" style="${paso < 0 ? 'padding-inline:0' : ''}">${paso < 0 ? 'Toca una línea o ejecuta la prueba.' : mal ? 'Falló. Esperaba «PENDIENTE» y encontró «ERROR». La prueba hizo su trabajo: encontró el problema y señaló la línea.' : SIM[paso][1]}</p>
+  <div class="fila"><button class="p" data-s="ir">Ejecutar la prueba</button><button data-s="d" aria-pressed="${danada}">${danada ? 'Arreglar la aplicación' : 'Dañar la aplicación'}</button></div>`;
+}
+function correrSim() { clearInterval(reloj); paso = 0; sim(); reloj = setInterval(() => { if (!$('#sim') || paso >= 5 || (danada && paso === 4)) return clearInterval(reloj); paso++; sim(); }, 1100); }
+
+const pregunta = i => { const [q, o, r, x] = L[i].m, h = M.ok[`${i}.m`]; return `<h3>${q}</h3><div class="op">${o.map((t, j) => `<button data-o="${j}" class="${h && j === r ? 'si' : ''}">${t}</button>`).join('')}</div><div id="px" aria-live="polite">${h ? `<p class="dice ok">${x}</p>` : ''}</div>`; };
+function leccion(i) {
+  const l = L[i]; clearInterval(reloj); paso = -1; danada = false;
+  app.innerHTML = `<nav class="top band" style="padding-block:9px"><div><button data-ir="-1">Ver la estantería</button><span>Lección ${i + 1} de 13</span></div></nav><main class="band"><div class="in"><h2>${l.t}</h2><div class="cuento"><p>${l.h}</p></div>${l.x}${l.k ? `<pre>${E(l.k)}</pre>` : ''}${l.sim ? '<div id="sim" style="display:grid;gap:14px"></div>' : ''}
+  <dl class="par">${l.p.map(([a, b]) => `<div><dt>${E(a)}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  ${l.e.length ? `<h3 style="margin-top:14px;font-size:28px">Te toca</h3>` : ''}${l.e.map((x, j) => { const k = `${i}.${j}`, c = M.cod[k] ?? x.s; return `<section class="ej ${M.ok[k] ? 'bien' : ''}" data-e="${j}"><p>${x.q}</p><textarea id="t${j}" aria-label="Tu código" rows="${Math.max(4, c.split('\n').length + 1)}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${E(c)}</textarea><div class="fila"><button class="p" data-a="run">Ejecutar</button><button data-a="pis">Pista</button><button data-a="res">Ver respuesta</button><button data-a="ini">Reiniciar</button></div><div class="sal" aria-live="polite">${M.ok[k] ? 'Resuelto. Puedes seguir jugando con el código.' : 'Aquí verás el resultado.'}</div><div class="av" aria-live="polite"></div></section>`; }).join('')}
+  <section class="ej" id="preg">${pregunta(i)}</section>
+  <div class="tra"><h3>En tu trabajo</h3><p>${l.w}</p></div>
+  <div class="pie">${i ? `<button data-ir="${i - 1}">Lección anterior</button>` : '<span></span>'}<button class="p" data-ir="${i < 12 ? i + 1 : -1}">${i < 12 ? `Siguiente: ${L[i + 1].t}` : 'Ver mi estantería'}</button></div></div></main>`;
+  if (l.sim) sim();
+}
+
+// Todo lo que el código de la alumna puede usar. Corre aparte, para que un error no afecte la página.
+const MOTOR = `
+const __s=[];const __f=v=>typeof v==='string'?v:v===undefined?'undefined':v instanceof Promise?'(todavía esperando…)':typeof v==='object'?JSON.stringify(v,null,2):String(v);
+const console={log:(...a)=>{if(__s.length<200)__s.push(a.map(__f).join(' '))}};
+const __e=ms=>new Promise(r=>setTimeout(r,ms));
+const hervirAgua=async()=>{await __e(500);return 'El agua ya hirvió'};
+const __d={1001:{referencia:'1001',convenio:'Energía Demo',valor:85000,estado:'PENDIENTE'},1002:{referencia:'1002',convenio:'Agua Demo',valor:42000,estado:'PAGADO'}};
+const consultarRecaudo=async r=>{await __e(300);return __d[r]};
+const request={get:async u=>{await __e(200);const r=__d[String(u).split('/').pop()];return{status:()=>r?200:404,ok:()=>!!r,json:async()=>r||{mensaje:'Referencia no encontrada'},text:async()=>JSON.stringify(r||{mensaje:'Referencia no encontrada'})}}};
+const expect=v=>{if(v instanceof Promise)throw Error('Falta un await: la respuesta todavía no ha llegado.');const m=(ok,t)=>{if(!ok)throw Error(t)};return{toBe:e=>m(Object.is(v,e),'esperaba '+__f(e)+' y llegó '+__f(v)),toContain:e=>m(v!=null&&v.includes(e),'esperaba que contuviera '+__f(e)+' y llegó '+__f(v)),toBeTruthy:()=>m(!!v,'esperaba un valor y llegó '+__f(v))}};
+const __p=[];const test=(n,f)=>{__p.push([n,f])};
+`;
+const FIN = `
+;for(const [n,f] of __p){try{await f({request});__s.push('✓ '+n)}catch(x){__s.push('✗ '+n+'\\n   '+x.message)}}
+return __s;`;
+const Asinc = (async () => {}).constructor;
+const ejecutar = codigo => new Promise(fin => {
+  let w, listo = false; const cerrar = r => { if (!listo) { listo = true; clearTimeout(t); w?.terminate(); fin(r); } };
+  const t = setTimeout(() => cerrar({err:'Se quedó dando vueltas sin parar. Revisa la repetición.'}), 4000);
+  try { new Asinc(codigo); } catch (x) { return cerrar({err:x.message}); }
+  const directo = () => new Asinc(MOTOR + '{' + codigo + '\n' + FIN + '}')().then(s => cerrar({s}), x => cerrar({err:x.message}));
+  try {
+    w = new Worker(URL.createObjectURL(new Blob([`onmessage=async m=>{try{const A=(async()=>{}).constructor;postMessage({s:await new A(m.data)()})}catch(x){postMessage({err:x.message})}}`], {type:'text/javascript'})));
+    w.onmessage = m => cerrar(m.data); w.onerror = () => { w = null; directo(); };
+    w.postMessage(MOTOR + '{' + codigo + '\n' + FIN + '}');
+  } catch { directo(); }
+});
+const traducir = m => { let x;
+  if (x = m.match(/^(\S+) is not defined|Can't find variable: (\S+)/)) return `No existe nada llamado «${x[1] || x[2]}». Puede estar mal escrito, o ser un texto sin comillas.`;
+  if (/constant|readonly/i.test(m)) return 'Quisiste cambiar un frasco sellado (const). Si debe cambiar, usa let.';
+  if (/Invalid or unexpected token|Unexpected EOF|unterminated|string literal/i.test(m)) return 'Parece que falta cerrar una comilla, o hay un símbolo raro.';
+  if (/missing \)/.test(m)) return 'Falta cerrar un paréntesis.';
+  if (/Unexpected end of input/.test(m)) return 'El código termina antes de tiempo: falta cerrar una llave } o un paréntesis ).';
+  if (x = m.match(/Unexpected (?:token|identifier|strict mode reserved word) ?'?([^']*)'?/)) return `No esperaba encontrar «${x[1]}» ahí. Revisa si falta una coma, un paréntesis o una llave justo antes.`;
+  if (x = m.match(/reading '(.+?)'/)) return `Quisiste sacar «${x[1]}» de algo que está vacío.`;
+  if (x = m.match(/(\S+) is not a function/)) return `«${x[1]}» no es una receta que se pueda usar. Revisa el nombre.`;
+  if (/already been declared/.test(m)) return 'Hay dos frascos con el mismo nombre. Cambia uno.';
+  return m; };
+
+document.addEventListener('click', async ev => {
+  const ln = ev.target.closest('[data-l]'); if (ln) { clearInterval(reloj); paso = +ln.dataset.l; return sim(); }
+  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.ir) { const i = +d.ir; i < 0 ? portada() : leccion(i); history.replaceState(null, '', i < 0 ? '#inicio' : `#leccion-${i + 1}`); return scrollTo(0, 0); }
+  if (d.s === 'ir') return correrSim();
+  if (d.s === 'd') { danada = !danada; clearInterval(reloj); paso = -1; return sim(); }
+  const i = +(location.hash.match(/leccion-(\d+)/)?.[1] || 1) - 1;
+  if (d.o) { const [, , r, x] = L[i].m, ok = +d.o === r; b.className = ok ? 'si' : 'no'; if (ok) { M.ok[`${i}.m`] = 1; guardar(); } document.getElementById('px').innerHTML = `<p class="dice ${ok ? 'ok' : 'no'}">${ok ? x : 'Esa no es. Prueba con otra.'}</p>`; return; }
+  const s = b.closest('[data-e]'); if (!s) return;
+  const j = +s.dataset.e, x = L[i].e[j], k = `${i}.${j}`, t = s.querySelector('textarea'), sal = s.querySelector('.sal'), av = s.querySelector('.av');
+  if (d.a === 'pis') av.innerHTML = `<p class="dice ok">${E(x.n)}</p>`;
+  if (d.a === 'res') av.innerHTML = `<details open><summary>Una forma de resolverlo</summary><pre>${E(x.r)}</pre></details>`;
+  if (d.a === 'ini') { t.value = x.s; delete M.cod[k]; guardar(); av.innerHTML = ''; sal.textContent = 'Aquí verás el resultado.'; }
+  if (d.a === 'run') {
+    b.disabled = true; sal.textContent = 'Ejecutando…';
+    const c = t.value, r = await ejecutar(c); b.disabled = false;
+    if (r.err) { sal.textContent = r.err; av.innerHTML = `<p class="dice no">${E(traducir(r.err))}</p>`; return; }
+    sal.textContent = r.s.join('\n') || 'Se ejecutó, pero no mostró nada.';
+    const ok = x.v(r.s, c); if (ok) { M.ok[k] = 1; guardar(); s.classList.add('bien'); }
+    av.innerHTML = `<p class="dice ${ok ? 'ok' : 'no'}">${ok ? ['Misterio resuelto.', 'Así es. Lo hiciste tú.', 'Correcto. Un poco más de líquido en el frasco.'][(i + j) % 3] : `Se ejecutó, pero todavía no es lo que pide. ${E(x.n)}`}</p>`;
+  }
+});
+document.addEventListener('input', ev => { const t = ev.target; if (t.tagName !== 'TEXTAREA') return; const p = t.selectionStart, n = t.value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); if (n !== t.value) { t.value = n; t.setSelectionRange(p, p); } const i = +(location.hash.match(/leccion-(\d+)/)?.[1] || 1) - 1; M.cod[`${i}.${t.closest('[data-e]').dataset.e}`] = t.value; guardar(); });
+function abrir() { const m = location.hash.match(/^#leccion-(\d+)$/); m && L[m[1] - 1] ? leccion(m[1] - 1) : portada(); }
+addEventListener('hashchange', abrir); abrir();
+}
+</script>
+</body>
+</html>
